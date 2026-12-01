@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Inspectors Leave Portal 2026</title>
+
+  <!-- Firebase Compat SDK (Free Spark Plan Cloud Storage) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <!-- SheetJS for Excel Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --nav-h: 64px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      padding: 4px 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand h1 { margin: 0; font-size: 1.05rem; color: #fff; }
+    .brand p { margin: 4px 0 0; font-size: 0.76rem; color: #94a3b8; }
+
+    .nav-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      padding: 4px 10px;
+    }
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-weight: 600;
+    }
+    .badge-warn { background: #f59e0b; color: #fff; }
+
+    /* Main Layout */
+    .main-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar-left h2 { margin: 0; font-size: 1.15rem; }
+    .topbar-sub { font-size: 0.78rem; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .main {
+      padding: 20px 22px 40px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 550;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-danger { background: #fff; border-color: #fecaca; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; min-height: 32px; border-radius: 8px; }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      background: #fff;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-live { background: var(--success); box-shadow: 0 0 0 3px rgba(5,150,105,0.2); }
+    .dot-local { background: var(--warning); box-shadow: 0 0 0 3px rgba(217,119,6,0.2); }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 650;
+    }
+    .pill-pending { background: var(--warning-soft); color: #b45309; border: 1px solid #fde68a; }
+    .pill-approved { background: var(--success-soft); color: #047857; border: 1px solid #a7f3d0; }
+    .pill-rejected { background: var(--danger-soft); color: #b91c1c; border: 1px solid #fecaca; }
+    .pill-type { background: #e0e7ff; color: #3730a3; margin-right: 4px; }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .kpi-card { margin-bottom: 0; padding: 14px 16px; }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 650; }
+    .kpi-val { font-size: 1.55rem; font-weight: 750; margin-top: 4px; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { margin: 0; font-size: 1rem; font-weight: 650; }
+
+    /* Forms */
+    .form-grid { display: grid; gap: 12px; }
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 650;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      min-height: 42px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--primary);
+    }
+
+    /* Segmented mode toggle */
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #475569;
+    }
+    .seg button.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* Tables & Request Cards */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-alt); }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tfoot td { font-weight: 700; background: #f1f5f9; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .req-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .req-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .req-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Charts */
+    .pie-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .legend { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 0.78rem; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .legend-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      z-index: 40;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .m-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      gap: 3px;
+      padding: 6px 10px;
+      position: relative;
+      cursor: pointer;
+    }
+    .m-tab.active { color: var(--primary); }
+    .m-tab svg { width: 20px; height: 20px; }
+    .m-dot {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.62rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    }
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.02rem; }
+    .modal-body { padding: 16px 18px; display: grid; gap: 12px; }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-nav { display: flex; }
+      .main { padding: 14px 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom)); }
+      .topbar { padding: 10px 14px; }
+      .dash-grid { grid-template-columns: 1fr; }
+      .form-2 { grid-template-columns: 1fr; }
+      .form-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Inspectors Leave 2026</h1>
+        <p>Mobile &amp; Web Cloud Portal</p>
+      </div>
+
+      <div class="seg" style="background:#1e293b;">
+        <button id="side-role-emp" onclick="promptSwitchRole('inspector')">Inspector</button>
+        <button id="side-role-adm" onclick="promptSwitchRole('admin')">Supervisor</button>
+      </div>
+
+      <div id="sidebar-nav"></div>
+
+      <div style="margin-top:auto; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1); display:grid; gap:8px;">
+        <button class="btn btn-sm" style="background:#1e293b; color:#e2e8f0; border-color:#334155;" onclick="openCloudModal()">Cloud Storage Settings</button>
+        <button class="btn btn-sm" style="background:#1e293b; color:#e2e8f0; border-color:#334155;" onclick="exportExcel()">Export .xlsx Workbook</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="page-title">Leave Portal</h2>
+          <div class="topbar-sub" id="page-sub">Loading...</div>
+        </div>
+        <div class="topbar-right">
+          <button class="status-chip" onclick="openCloudModal()" title="Configure Free Cloud Storage">
+            <span class="dot" id="cloud-dot"></span>
+            <span id="cloud-label">Local Mode</span>
+          </button>
+          <button class="btn btn-sm" onclick="openSwitchUserModal()" id="user-switch-btn">Switch User</button>
+        </div>
+      </header>
+
+      <main class="main" id="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobile-nav"></nav>
+
+  <!-- Switch Role / Inspector Login Modal -->
+  <div class="modal-bg" id="auth-modal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <h3>Switch Role / User</h3>
+        <button class="btn btn-sm" onclick="closeModal('auth-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="seg">
+          <button id="m-role-emp" onclick="setAuthTab('inspector')">Inspector</button>
+          <button id="m-role-adm" onclick="setAuthTab('admin')">Supervisor / Admin</button>
+        </div>
+        <div id="auth-emp-fields" class="form-grid">
+          <div class="field">
+            <label>Select Inspector Name</label>
+            <select id="auth-emp-select"></select>
+          </div>
+          <div class="field">
+            <label>Inspector PIN (Default: 1234)</label>
+            <input type="password" inputmode="numeric" id="auth-emp-pin" placeholder="1234" value="1234" />
+          </div>
+        </div>
+        <div id="auth-adm-fields" class="form-grid" style="display:none;">
+          <div class="field">
+            <label>Supervisor PIN (Default: 0000)</label>
+            <input type="password" inputmode="numeric" id="auth-adm-pin" placeholder="0000" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('auth-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmAuth()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Free Cloud Storage (Firebase) Setup Modal -->
+  <div class="modal-bg" id="cloud-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Free Cloud Storage (Firebase Firestore)</h3>
+        <button class="btn btn-sm" onclick="closeModal('cloud-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:0.84rem; color:var(--muted);">
+          Connect Google Firebase's <strong>free Spark Plan</strong> (1 GiB, 50k reads/day, no credit card, never sleeps) so every mobile phone and desktop browser shares the same live database.
+        </div>
+
+        <details style="font-size:0.82rem; background:var(--surface-alt); padding:10px 12px; border-radius:10px; border:1px solid var(--border);">
+          <summary style="cursor:pointer; font-weight:650;">2-Minute Setup Guide (Step-by-step)</summary>
+          <ol style="padding-left:18px; margin:8px 0 0; display:grid; gap:6px;">
+            <li>Go to <strong>console.firebase.google.com</strong> &rarr; Create Project (Spark free plan).</li>
+            <li>Open <strong>Build &rarr; Firestore Database &rarr; Create database</strong> (Start in test mode or use the rule below).</li>
+            <li>Go to <strong>Project Settings (&gear;) &rarr; Your apps &rarr; Web (&lt;/&gt;)</strong> &rarr; Copy the <code>firebaseConfig</code> JSON and paste it below.</li>
+          </ol>
+          <div style="margin-top:8px; font-weight:600;">Recommended Firestore Rule:</div>
+          <div class="code-box">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} { allow read, write: if true; }
+  }
+}</div>
+        </details>
+
+        <div class="field">
+          <label>Paste Firebase Config (JSON or JS object from Firebase Console)</label>
+          <textarea id="fb-config-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        </div>
+
+        <div id="cloud-actions-connected" style="display:none; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-success" onclick="pushLocalSeedToCloud()">Push 2026 Excel Seed Data to Cloud</button>
+          <button class="btn btn-sm" onclick="copyShareLink()">Copy Team Setup Link</button>
+          <button class="btn btn-sm btn-danger" onclick="disconnectCloud()">Disconnect Cloud</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal('cloud-modal')">Close</button>
+        <button class="btn btn-primary" onclick="saveCloudConfig()">Save &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Direct Edit / Add Modal -->
+  <div class="modal-bg" id="entry-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="entry-modal-title">Add / Edit Leave</h3>
+        <button class="btn btn-sm" onclick="closeModal('entry-modal')">✕</button>
+      </div>
+      <form onsubmit="saveAdminEntry(event)">
+        <div class="modal-body">
+          <input type="hidden" id="em-id" />
+          <div class="form-2">
+            <div class="field">
+              <label>Inspector</label>
+              <select id="em-emp" required></select>
+            </div>
+            <div class="field">
+              <label>Status</label>
+              <select id="em-status">
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-2">
+            <div class="field"><label>Date Applied</label><input type="date" id="em-applied" required /></div>
+            <div class="field"><label>Reason</label><input type="text" id="em-reason" required /></div>
+          </div>
+          <div class="form-2">
+            <div class="field"><label>From</label><input type="date" id="em-from" required /></div>
+            <div class="field"><label>To</label><input type="date" id="em-to" required /></div>
+          </div>
+          <div class="form-5">
+            <div class="field"><label>EL</label><input type="number" step="0.5" min="0" id="em-el" value="0" /></div>
+            <div class="field"><label>UEML</label><input type="number" step="0.5" min="0" id="em-ueml" value="0" /></div>
+            <div class="field"><label>CL</label><input type="number" step="0.5" min="0" id="em-cl" value="0" /></div>
+            <div class="field"><label>HP</label><input type="number" step="0.5" min="0" id="em-hp" value="0" /></div>
+            <div class="field"><label>LTC</label><input type="number" step="0.5" min="0" id="em-ltc" value="0" /></div>
+          </div>
+          <div class="field">
+            <label>Supervisor Remark (Optional)</label>
+            <input type="text" id="em-remark" placeholder="Optional note" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" onclick="closeModal('entry-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Inspector Modal -->
+  <div class="modal-bg" id="add-emp-modal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <h3>Add New Inspector</h3>
+        <button class="btn btn-sm" onclick="closeModal('add-emp-modal')">✕</button>
+      </div>
+      <form onsubmit="saveNewInspector(event)">
+        <div class="modal-body">
+          <div class="field"><label>Full Name (Dashboard)</label><input id="new-emp-name" required placeholder="e.g., Karthik M" /></div>
+          <div class="field"><label>Sheet Name (Excel Tab)</label><input id="new-emp-sheet" required placeholder="e.g., Karthik" /></div>
+          <div class="field"><label>Login PIN (4 digits)</label><input id="new-emp-pin" value="1234" required /></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" onclick="closeModal('add-emp-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Inspector</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // OPTIONAL: Paste your Firebase config directly here before hosting on
+    // GitHub Pages / Netlify / Firebase Hosting so every phone connects automatically!
+    // =========================================================================
+    const HARDCODED_FIREBASE_CONFIG = {
+  "apiKey": "AIzaSyCdTisopm2YSfa12SLbSpbbPPRzTj2UMC4",
+  "authDomain": "inspectors-leave-management.firebaseapp.com",
+  "projectId": "inspectors-leave-management",
+  "storageBucket": "inspectors-leave-management.firebasestorage.app",
+  "messagingSenderId": "1075707440183",
+  "appId": "1:1075707440183:web:fb7c3130ee53c42cd023b2"
+    };
+    */
+
+    // Dynamic PWA Manifest so mobile browsers can "Install App"
+    (function registerManifest() {
+      const svgIcon = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#2563eb"/><text x="96" y="122" font-size="92" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="#fff">L</text></svg>`);
+      const manifest = {
+        name: "Inspectors Leave Portal 2026",
+        short_name: "Leave 2026",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#f1f5f9",
+        theme_color: "#0f172a",
+        icons: [{ src: `data:image/svg+xml,${svgIcon}`, sizes: "192x192", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    const LOCAL_DATA_KEY = "leave_cloud_local_v1";
+    const FB_CONFIG_KEY = "leave_cloud_fb_config_v1";
+    const SESSION_KEY = "leave_cloud_session_v1";
+
+    const PALETTE = ["#2563eb","#7c3aed","#059669","#d97706","#dc2626","#0891b2","#db2777","#4f46e5","#65a30d","#ea580c"];
+
+    const SEED_EMPLOYEES = [
+      { id: "gunasekaran", name: "Gunasekaran K", sheetName: "Gunasekaran", pin: "1234", order: 1 },
+      { id: "mahesh", name: "Maheswaran S", sheetName: "Mahesh", pin: "1234", order: 2 },
+      { id: "parthasarathy", name: "Parthasarathy U", sheetName: "Parthasarathy", pin: "1234", order: 3 },
+      { id: "premathi", name: "Premathi K", sheetName: "Premathi", pin: "1234", order: 4 },
+      { id: "raju", name: "Raju B", sheetName: "Raju", pin: "1234", order: 5 },
+      { id: "ramanan", name: "Ramanan S", sheetName: "Ramanan", pin: "1234", order: 6 },
+      { id: "sadhasivam", name: "Sadhasivam V", sheetName: "Sadhasivam", pin: "1234", order: 7 },
+      { id: "tamil_inian", name: "Tamil Inian P", sheetName: "Tamil Inian", pin: "1234", order: 8 },
+      { id: "veerapandian", name: "Veerapandian T", sheetName: "Veerapandian", pin: "1234", order: 9 }
+    ];
+
+    const SEED_REQUESTS = [
+      // Gunasekaran K
+      { id: "g1", empId: "gunasekaran", applied: "01.01.2026", from: "02.01.2026", to: "02.01.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 0, ltc: 0, status: "approved", createdAt: 1767225600000 },
+      { id: "g2", empId: "gunasekaran", applied: "30.01.2026", from: "04.02.2026", to: "06.02.2026", reason: "Personal work", el: 0, ueml: 0, cl: 3, hp: 0, ltc: 0, status: "approved", createdAt: 1769731200000 },
+      { id: "g3", empId: "gunasekaran", applied: "13.03.2026", from: "13.03.2026", to: "22.03.2026", reason: "UEML", el: 0, ueml: 10, cl: 0, hp: 0, ltc: 0, status: "approved", createdAt: 1773360000000 },
+      { id: "g4", empId: "gunasekaran", applied: "06.05.2026", from: "07.05.2026", to: "08.05.2026", reason: "Personal work", el: 0, ueml: 0, cl: 2, hp: 0, ltc: 0, status: "approved", createdAt: 1778025600000 },
+      { id: "g5", empId: "gunasekaran", applied: "27.05.2026", from: "28.05.2026", to: "29.05.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 1, ltc: 0, status: "approved", createdAt: 1779840000000 },
+      { id: "g6", empId: "gunasekaran", applied: "08.07.2026", from: "09.07.2026", to: "09.07.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 0, ltc: 0, status: "approved", createdAt: 1783468800000 },
+      { id: "g7", empId: "gunasekaran", applied: "24.08.2026", from: "26.08.2026", to: "28.08.2026", reason: "Personal work", el: 0, ueml: 0, cl: 2, hp: 1, ltc: 0, status: "approved", createdAt: 1787529600000 },
+      { id: "g8", empId: "gunasekaran", applied: "08.10.2026", from: "09.10.2026", to: "11.10.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 2, ltc: 0, status: "approved", createdAt: 1791417600000 },
+      { id: "g9", empId: "gunasekaran", applied: "16.10.2026", from: "19.10.2026", to: "20.10.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0, hp: 2, ltc: 0, status: "approved", createdAt: 1792108800000 },
+      { id: "g10", empId: "gunasekaran", applied: "07.11.2026", from: "10.11.2026", to: "10.11.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 0, ltc: 0, status: "approved", createdAt: 1794009600000 },
+      // Maheswaran S
+      { id: "m1", empId: "mahesh", applied: "23.01.2026", from: "24.01.2026", to: "28.01.2026", reason: "Personal work", el: 0, ueml: 0, cl: 2, hp: 3, ltc: 0, status: "approved", createdAt: 1769126400000 },
+      { id: "m2", empId: "mahesh", applied: "13.06.2026", from: "14.06.2026", to: "15.06.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 1, ltc: 0, status: "approved", createdAt: 1781308800000 },
+      // Parthasarathy U
+      { id: "pa1", empId: "parthasarathy", applied: "20.12.2025", from: "10.01.2026", to: "26.01.2026", reason: "EL", el: 12, ueml: 0, cl: 0, hp: 5, ltc: 0, status: "approved", createdAt: 1766188800000 },
+      { id: "pa2", empId: "parthasarathy", applied: "04.02.2023", from: "05.02.2026", to: "05.02.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0.5, hp: 0, ltc: 0, status: "approved", createdAt: 1770163200000 },
+      { id: "pa3", empId: "parthasarathy", applied: "08.03.2026", from: "09.03.2026", to: "09.03.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0.5, hp: 0, ltc: 0, status: "approved", createdAt: 1772928000000 },
+      { id: "pa4", empId: "parthasarathy", applied: "20.03.2026", from: "27.03.2026", to: "27.03.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0.5, hp: 0, ltc: 0, status: "approved", createdAt: 1773964800000 },
+      { id: "pa5", empId: "parthasarathy", applied: "05.06.2026", from: "06.06.2026", to: "06.06.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0.5, hp: 0, ltc: 0, status: "approved", createdAt: 1780617600000 },
+      // Premathi K
+      { id: "pr1", empId: "premathi", applied: "02.01.2026", from: "15.01.2026", to: "23.01.2026", reason: "EL", el: 5, ueml: 0, cl: 0, hp: 4, ltc: 0, status: "approved", createdAt: 1767312000000 },
+      { id: "pr2", empId: "premathi", applied: "30.01.2026", from: "03.02.2026", to: "05.02.2026", reason: "Ear boring function", el: 0, ueml: 0, cl: 3, hp: 0, ltc: 0, status: "approved", createdAt: 1769731200000 },
+      { id: "pr3", empId: "premathi", applied: "06.03.2026", from: "07.03.2026", to: "09.03.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 2, ltc: 0, status: "approved", createdAt: 1772755200000 },
+      { id: "pr4", empId: "premathi", applied: "12.05.2026", from: "13.05.2026", to: "13.05.2026", reason: "Cousin Sister daughter marriage", el: 0, ueml: 0, cl: 1, hp: 0, ltc: 0, status: "approved", createdAt: 1778544000000 },
+      { id: "pr5", empId: "premathi", applied: "13.04.2026", from: "25.05.2026", to: "05.06.2026", reason: "EL", el: 12, ueml: 0, cl: 0, hp: 4, ltc: 0, status: "approved", createdAt: 1776038400000 },
+      { id: "pr6", empId: "premathi", applied: "07.07.2026", from: "11.07.2026", to: "13.07.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 2, ltc: 0, status: "approved", createdAt: 1783382400000 },
+      { id: "pr7", empId: "premathi", applied: "21.08.2026", from: "22.08.2026", to: "22.08.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0, hp: 1, ltc: 0, status: "approved", createdAt: 1787270400000 },
+      { id: "pr8", empId: "premathi", applied: "28.09.2026", from: "01.10.2026", to: "04.10.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 3, ltc: 0, status: "approved", createdAt: 1790553600000 },
+      { id: "pr9", empId: "premathi", applied: "07.11.2026", from: "09.11.2026", to: "09.11.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0, hp: 1, ltc: 0, status: "approved", createdAt: 1794009600000 },
+      // Raju B
+      { id: "rj1", empId: "raju", applied: "04.05.2026", from: "06.05.2026", to: "12.05.2026", reason: "Personal work", el: 0, ueml: 0, cl: 4, hp: 2, ltc: 0, status: "approved", createdAt: 1777852800000 },
+      // Sadhasivam V
+      { id: "s1", empId: "sadhasivam", applied: "25.03.2026", from: "26.03.2026", to: "26.03.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 0, ltc: 0, status: "approved", createdAt: 1774396800000 },
+      { id: "s2", empId: "sadhasivam", applied: "22.05.2026", from: "23.05.2026", to: "28.05.2026", reason: "Personal work", el: 0, ueml: 0, cl: 3, hp: 3, ltc: 0, status: "approved", createdAt: 1779408000000 },
+      { id: "s3", empId: "sadhasivam", applied: "24.06.2026", from: "25.06.2026", to: "28.06.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 3, ltc: 0, status: "approved", createdAt: 1782259200000 },
+      { id: "s4", empId: "sadhasivam", applied: "06.08.2026", from: "07.08.2026", to: "07.08.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 0, ltc: 0, status: "approved", createdAt: 1785974400000 },
+      // Tamil Inian P
+      { id: "t1", empId: "tamil_inian", applied: "12.03.2026", from: "14.03.2026", to: "15.03.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0, hp: 2, ltc: 0, status: "approved", createdAt: 1773273600000 },
+      { id: "t2", empId: "tamil_inian", applied: "20.05.2026", from: "21.05.2026", to: "24.05.2026", reason: "Personal work", el: 0, ueml: 0, cl: 2, hp: 2, ltc: 0, status: "approved", createdAt: 1779235200000 },
+      { id: "t3", empId: "tamil_inian", applied: "22.06.2026", from: "23.06.2026", to: "24.06.2026", reason: "Personal work", el: 0, ueml: 0, cl: 2, hp: 0, ltc: 0, status: "approved", createdAt: 1782086400000 },
+      { id: "t4", empId: "tamil_inian", applied: "02.08.2026", from: "03.08.2026", to: "03.08.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 0, ltc: 0, status: "approved", createdAt: 1785628800000 },
+      { id: "t5", empId: "tamil_inian", applied: "28.08.2026", from: "08.09.2026", to: "20.09.2026", reason: "Personal work", el: 11, ueml: 0, cl: 0, hp: 2, ltc: 0, status: "approved", createdAt: 1787875200000 },
+      { id: "t6", empId: "tamil_inian", applied: "15.10.2026", from: "17.10.2026", to: "19.10.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0, hp: 3, ltc: 0, status: "approved", createdAt: 1792022400000 },
+      { id: "t7", empId: "tamil_inian", applied: "11.11.2026", from: "13.11.2026", to: "15.11.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 2, ltc: 0, status: "approved", createdAt: 1794355200000 },
+      // Veerapandian T
+      { id: "v1", empId: "veerapandian", applied: "10.12.2025", from: "03.01.2026", to: "26.01.2026", reason: "EL", el: 19, ueml: 0, cl: 0, hp: 5, ltc: 0, status: "approved", createdAt: 1765324800000 },
+      { id: "v2", empId: "veerapandian", applied: "04.02.2026", from: "06.02.2026", to: "08.02.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 2, ltc: 0, status: "approved", createdAt: 1770163200000 },
+      { id: "v3", empId: "veerapandian", applied: "20.02.2026", from: "21.02.2026", to: "23.02.2026", reason: "Personal work", el: 0, ueml: 0, cl: 1, hp: 2, ltc: 0, status: "approved", createdAt: 1771545600000 },
+      { id: "v4", empId: "veerapandian", applied: "06.03.2026", from: "12.03.2026", to: "16.03.2026", reason: "Children Birthday", el: 0, ueml: 0, cl: 3, hp: 2, ltc: 0, status: "approved", createdAt: 1772755200000 },
+      { id: "v5", empId: "veerapandian", applied: "02.04.2026", from: "03.04.2026", to: "05.04.2026", reason: "Personal work", el: 0, ueml: 0, cl: 0, hp: 3, ltc: 0, status: "approved", createdAt: 1775088000000 },
+      { id: "v6", empId: "veerapandian", applied: "11.05.2026", from: "13.05.2026", to: "15.05.2026", reason: "Personal work", el: 0, ueml: 0, cl: 3, hp: 0, ltc: 0, status: "approved", createdAt: 1778457600000 },
+      { id: "v7", empId: "veerapandian", applied: "24.06.2026", from: "26.06.2026", to: "30.06.2026", reason: "Personal work", el: 0, ueml: 0, cl: 2, hp: 3, ltc: 0, status: "approved", createdAt: 1782259200000 },
+      { id: "v8", empId: "veerapandian", applied: "03.08.2026", from: "06.08.2026", to: "09.08.2026", reason: "Personal work", el: 0, ueml: 0, cl: 2, hp: 2, ltc: 0, status: "approved", createdAt: 1785715200000 },
+      { id: "v9", empId: "veerapandian", applied: "24.09.2026", from: "24.09.2026", to: "13.10.2026", reason: "ML", el: 0, ueml: 20, cl: 0, hp: 0, ltc: 0, status: "approved", createdAt: 1790208000000 }
+    ];
+
+    // App State
+    let employees = [];
+    let requests = [];
+    let adminPin = "0000";
+    let cloudDb = null;
+    let unsubEmps = null;
+    let unsubReqs = null;
+    let authTab = "inspector";
+
+    let session = loadSession();
+    let currentTab = session.role === "admin" ? "approvals" : "apply";
+    let selectedSheetEmpId = "gunasekaran";
+
+    function loadSession() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SESSION_KEY));
+        if (s && s.role) return s;
+      } catch {}
+      return { role: "inspector", empId: "gunasekaran" };
+    }
+    function saveSession() {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    }
+
+    // Helpers
+    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const fmt = (n) => { const v = Math.round((Number(n) || 0) * 100) / 100; return Number.isInteger(v) ? String(v) : String(v); };
+    const reqDays = (r) => (Number(r.el)||0) + (Number(r.ueml)||0) + (Number(r.cl)||0) + (Number(r.hp)||0) + (Number(r.ltc)||0);
+
+    function dmyToIso(dmy) {
+      const p = String(dmy || "").split(".");
+      return p.length === 3 ? `${p[2]}-${p[1].padStart(2,"0")}-${p[0].padStart(2,"0")}` : "";
+    }
+    function isoToDmy(iso) {
+      const p = String(iso || "").split("-");
+      return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+    }
+
+    function getApprovedSummary(empId) {
+      return requests
+        .filter(r => r.empId === empId && r.status === "approved")
+        .reduce((a, r) => {
+          a.el += Number(r.el)||0; a.ueml += Number(r.ueml)||0; a.cl += Number(r.cl)||0;
+          a.hp += Number(r.hp)||0; a.ltc += Number(r.ltc)||0; a.total += reqDays(r);
+          return a;
+        }, { el:0, ueml:0, cl:0, hp:0, ltc:0, total:0 });
+    }
+
+    // =========================================================================
+    // DATA LAYER: Cloud Firestore + Local Fallback
+    // =========================================================================
+    function getActiveFirebaseConfig() {
+      const urlParam = new URLSearchParams(location.search).get("fb");
+      if (urlParam) {
+        try {
+          const decoded = JSON.parse(atob(urlParam));
+          localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(decoded));
+          return decoded;
+        } catch {}
+      }
+      if (HARDCODED_FIREBASE_CONFIG) return HARDCODED_FIREBASE_CONFIG;
+      try {
+        return JSON.parse(localStorage.getItem(FB_CONFIG_KEY));
+      } catch { return null; }
+    }
+
+    function initDataLayer() {
+      const cfg = getActiveFirebaseConfig();
+      if (cfg && cfg.apiKey && cfg.projectId && typeof firebase !== "undefined") {
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(cfg);
+          cloudDb = firebase.firestore();
+          subscribeCloud();
+          updateCloudStatusUI(true, cfg.projectId);
+          return;
+        } catch (err) {
+          console.error("Firebase init failed:", err);
+        }
+      }
+      cloudDb = null;
+      loadLocalData();
+      updateCloudStatusUI(false);
+      render();
+    }
+
+    function loadLocalData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_DATA_KEY));
+        if (saved && saved.employees) {
+          employees = saved.employees;
+          requests = saved.requests || [];
+          adminPin = saved.adminPin || "0000";
+          return;
+        }
+      } catch {}
+      employees = structuredClone(SEED_EMPLOYEES);
+      requests = structuredClone(SEED_REQUESTS);
+      saveLocalData();
+    }
+
+    function saveLocalData() {
+      if (!cloudDb) {
+        localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify({ employees, requests, adminPin }));
+      }
+    }
+
+    function subscribeCloud() {
+      if (unsubEmps) unsubEmps();
+      if (unsubReqs) unsubReqs();
+
+      unsubEmps = cloudDb.collection("employees").orderBy("order").onSnapshot(snap => {
+        if (snap.empty) {
+          employees = [];
+        } else {
+          employees = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+        render();
+      }, err => {
+        alert("Firestore read error: " + err.message + "\nCheck your Firestore security rules.");
+      });
+
+      unsubReqs = cloudDb.collection("leave_requests").orderBy("createdAt", "desc").onSnapshot(snap => {
+        requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      });
+
+      cloudDb.collection("settings").doc("config").onSnapshot(doc => {
+        if (doc.exists && doc.data().adminPin) adminPin = doc.data().adminPin;
+      });
+    }
+
+    async function pushLocalSeedToCloud() {
+      if (!cloudDb) return alert("Connect to Firebase first.");
+      if (!confirm("Upload all 9 inspectors & 47 historical 2026 entries to Firestore?")) return;
+      const batch = cloudDb.batch();
+      SEED_EMPLOYEES.forEach(emp => {
+        batch.set(cloudDb.collection("employees").doc(emp.id), emp, { merge: true });
+      });
+      SEED_REQUESTS.forEach(req => {
+        batch.set(cloudDb.collection("leave_requests").doc(req.id), req, { merge: true });
+      });
+      batch.set(cloudDb.collection("settings").doc("config"), { adminPin }, { merge: true });
+      await batch.commit();
+      alert("2026 Workbook data uploaded to Cloud Firestore!");
+    }
+
+    async function upsertRequest(req) {
+      if (cloudDb) {
+        await cloudDb.collection("leave_requests").doc(req.id).set(req, { merge: true });
+      } else {
+        const idx = requests.findIndex(r => r.id === req.id);
+        if (idx >= 0) requests[idx] = req; else requests.unshift(req);
+        saveLocalData();
+        render();
+      }
+    }
+
+    async function removeRequest(id) {
+      if (cloudDb) {
+        await cloudDb.collection("leave_requests").doc(id).delete();
+      } else {
+        requests = requests.filter(r => r.id !== id);
+        saveLocalData();
+        render();
+      }
+    }
+
+    async function upsertEmployee(emp) {
+      if (cloudDb) {
+        await cloudDb.collection("employees").doc(emp.id).set(emp, { merge: true });
+      } else {
+        const idx = employees.findIndex(e => e.id === emp.id);
+        if (idx >= 0) employees[idx] = emp; else employees.push(emp);
+        saveLocalData();
+        render();
+      }
+    }
+
+    function updateCloudStatusUI(connected, projectId = "") {
+      const dot = document.getElementById("cloud-dot");
+      const lbl = document.getElementById("cloud-label");
+      const connBtns = document.getElementById("cloud-actions-connected");
+      if (connected) {
+        dot.className = "dot dot-live";
+        lbl.textContent = `Cloud Live (${projectId})`;
+        connBtns.style.display = "flex";
+      } else {
+        dot.className = "dot dot-local";
+        lbl.textContent = "Local Mode (Setup Cloud)";
+        connBtns.style.display = "none";
+      }
+    }
+
+    function openCloudModal() {
+      const cfg = getActiveFirebaseConfig();
+      document.getElementById("fb-config-input").value = cfg ? JSON.stringify(cfg, null, 2) : "";
+      openModal("cloud-modal");
+    }
+
+    function saveCloudConfig() {
+      let raw = document.getElementById("fb-config-input").value.trim();
+      if (!raw) return alert("Please paste your Firebase config.");
+      // Allow pasting JS object literal copied directly from Firebase Console
+      raw = raw.replace(/^(const|let|var)\s+\w+\s*=\s*/, "").replace(/;\s*$/, "");
+      raw = raw.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) throw new Error("Missing apiKey or projectId");
+        localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
+        closeModal("cloud-modal");
+        location.reload();
+      } catch (e) {
+        alert("Invalid Firebase config format. Copy the { apiKey: ..., projectId: ... } object.\n\n" + e.message);
+      }
+    }
+
+    function disconnectCloud() {
+      localStorage.removeItem(FB_CONFIG_KEY);
+      closeModal("cloud-modal");
+      location.reload();
+    }
+
+    function copyShareLink() {
+      const cfg = getActiveFirebaseConfig();
+      if (!cfg) return;
+      const url = `${location.origin}${location.pathname}?fb=${encodeURIComponent(btoa(JSON.stringify(cfg)))}`;
+      navigator.clipboard?.writeText(url);
+      alert("Team setup link copied! Anyone opening this link connects directly to your Cloud database.");
+    }
+
+    // =========================================================================
+    // ROLE & AUTH SWITCHING
+    // =========================================================================
+    function openSwitchUserModal() {
+      setAuthTab(session.role);
+      const sel = document.getElementById("auth-emp-select");
+      sel.innerHTML = employees.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+      sel.value = session.empId || employees[0]?.id || "";
+      document.getElementById("auth-emp-pin").value = "1234";
+      document.getElementById("auth-adm-pin").value = "";
+      openModal("auth-modal");
+    }
+
+    function promptSwitchRole(role) {
+      openSwitchUserModal();
+      setAuthTab(role);
+    }
+
+    function setAuthTab(role) {
+      authTab = role;
+      document.getElementById("m-role-emp").classList.toggle("active", role === "inspector");
+      document.getElementById("m-role-adm").classList.toggle("active", role === "admin");
+      document.getElementById("auth-emp-fields").style.display = role === "inspector" ? "grid" : "none";
+      document.getElementById("auth-adm-fields").style.display = role === "admin" ? "grid" : "none";
+    }
+
+    function confirmAuth() {
+      if (authTab === "inspector") {
+        const empId = document.getElementById("auth-emp-select").value;
+        const pin = document.getElementById("auth-emp-pin").value.trim();
+        const emp = employees.find(e => e.id === empId);
+        if (!emp) return;
+        if (pin !== (emp.pin || "1234")) return alert("Incorrect Inspector PIN (default is 1234).");
+        session = { role: "inspector", empId };
+        currentTab = "apply";
+      } else {
+        const pin = document.getElementById("auth-adm-pin").value.trim();
+        if (pin !== adminPin) return alert("Incorrect Supervisor PIN (default is 0000).");
+        session = { role: "admin", empId: session.empId };
+        currentTab = "approvals";
+      }
+      saveSession();
+      closeModal("auth-modal");
+      render();
+    }
+
+    // =========================================================================
+    // RENDERING: NAVIGATION & VIEWS
+    // =========================================================================
+    function renderNav() {
+      const pendingCount = requests.filter(r => r.status === "pending").length;
+      const me = employees.find(e => e.id === session.empId) || employees[0];
+
+      document.getElementById("side-role-emp").classList.toggle("active", session.role === "inspector");
+      document.getElementById("side-role-adm").classList.toggle("active", session.role === "admin");
+      document.getElementById("user-switch-btn").textContent = session.role === "admin"
+        ? "Supervisor (Switch)"
+        : `${me ? me.sheetName : "Inspector"} (Switch)`;
+
+      const tabs = session.role === "admin"
+        ? [
+            { id: "approvals", label: "Approvals Queue", badge: pendingCount || null, warn: true },
+            { id: "dashboard", label: "Dashboard" },
+            { id: "sheets", label: "Inspector Sheets" },
+            { id: "apply", label: "Apply Leave" }
+          ]
+        : [
+            { id: "apply", label: "Request Leave" },
+            { id: "my-history", label: "My Requests & History" },
+            { id: "team-summary", label: "Team Summary" }
+          ];
+
+      document.getElementById("sidebar-nav").innerHTML = `
+        <div class="nav-label">${session.role === "admin" ? "Supervisor Menu" : "Inspector Menu"}</div>
+        ${tabs.map(t => `
+          <button class="nav-btn ${currentTab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">
+            <span>${t.label}</span>
+            ${t.badge ? `<span class="badge ${t.warn ? "badge-warn" : ""}">${t.badge}</span>` : ""}
+          </button>
+        `).join("")}
+      `;
+
+      // Mobile bottom bar
+      const icons = {
+        approvals: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+        dashboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>`,
+        sheets: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+        apply: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+        "my-history": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        "team-summary": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>`
+      };
+
+      document.getElementById("mobile-nav").innerHTML = tabs.map(t => `
+        <button class="m-tab ${currentTab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">
+          ${icons[t.id] || ""}
+          <span>${t.label.split(" ")[0]}</span>
+          ${t.badge ? `<span class="m-dot">${t.badge}</span>` : ""}
+        </button>
+      `).join("");
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      render();
+    }
+
+    function render() {
+      if (!employees.length && cloudDb) {
+        renderNav();
+        document.getElementById("main-content").innerHTML = `
+          <div class="card" style="text-align:center; padding:32px;">
+            <h3>Cloud Database Connected &amp; Empty</h3>
+            <p style="color:var(--muted);">Push the initial 2026 Inspectors Excel data into Firestore to get started.</p>
+            <button class="btn btn-primary" onclick="pushLocalSeedToCloud()">Upload 2026 Excel Data to Cloud</button>
+          </div>
+        `;
+        return;
+      }
+
+      renderNav();
+
+      if (currentTab === "apply") renderApplyLeave();
+      else if (currentTab === "my-history") renderMyHistory();
+      else if (currentTab === "team-summary" || currentTab === "dashboard") renderDashboard();
+      else if (currentTab === "approvals") renderApprovals();
+      else if (currentTab === "sheets") renderInspectorSheets();
+    }
+
+    // 1. REQUEST LEAVE (Mobile & Desktop)
+    function renderApplyLeave() {
+      const me = employees.find(e => e.id === session.empId) || employees[0];
+      const sum = me ? getApprovedSummary(me.id) : { el:0,ueml:0,cl:0,hp:0,ltc:0,total:0 };
+      const pendingMine = requests.filter(r => r.empId === me?.id && r.status === "pending").length;
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("page-title").textContent = "Request Leave";
+      document.getElementById("page-sub").textContent = session.role === "admin"
+        ? "Submit leave request on behalf of any inspector"
+        : `Signed in as ${me?.name || ""}`;
+
+      document.getElementById("main-content").innerHTML = `
+        <div class="kpi-grid">
+          <div class="card kpi-card"><div class="kpi-label">Approved Total</div><div class="kpi-val" style="color:var(--primary)">${fmt(sum.total)}d</div><div class="kpi-sub">${pendingMine} pending request(s)</div></div>
+          <div class="card kpi-card"><div class="kpi-label">CL / HP</div><div class="kpi-val">${fmt(sum.cl)} / ${fmt(sum.hp)}</div><div class="kpi-sub">Casual / Holiday</div></div>
+          <div class="card kpi-card"><div class="kpi-label">EL / UEML</div><div class="kpi-val">${fmt(sum.el)} / ${fmt(sum.ueml)}</div><div class="kpi-sub">Earned / Medical</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">New Leave Application</h3>
+            <span style="font-size:0.78rem; color:var(--muted);" id="apply-span-txt">1 day span</span>
+          </div>
+          <form class="form-grid" onsubmit="submitLeaveRequest(event)">
+            ${session.role === "admin" ? `
+              <div class="field">
+                <label>Inspector</label>
+                <select id="req-emp">${employees.map(e => `<option value="${esc(e.id)}" ${e.id===me?.id?"selected":""}>${esc(e.name)}</option>`).join("")}</select>
+              </div>
+            ` : `<input type="hidden" id="req-emp" value="${esc(me?.id || "")}" />`}
+
+            <div class="form-2">
+              <div class="field"><label>From Date</label><input type="date" id="req-from" value="${todayIso}" required onchange="calcApplySpan()" /></div>
+              <div class="field"><label>To Date</label><input type="date" id="req-to" value="${todayIso}" required onchange="calcApplySpan()" /></div>
+            </div>
+
+            <div class="field">
+              <label>Quick Leave Mode</label>
+              <select id="req-mode" onchange="toggleLeaveSplit()">
+                <option value="cl">Casual Leave (CL)</option>
+                <option value="hp">Holiday / Permission (HP)</option>
+                <option value="el">Earned Leave (EL)</option>
+                <option value="ueml">Medical / UEML</option>
+                <option value="ltc">LTC</option>
+                <option value="split">Split / Multiple Types (e.g. CL + HP)</option>
+              </select>
+            </div>
+
+            <div id="req-single-box" class="field">
+              <label>Number of Days (supports 0.5 for half day)</label>
+              <input type="number" step="0.5" min="0.5" id="req-single-days" value="1" />
+            </div>
+
+            <div id="req-split-box" class="form-5" style="display:none;">
+              <div class="field"><label>EL</label><input type="number" step="0.5" min="0" id="req-el" value="0" /></div>
+              <div class="field"><label>UEML</label><input type="number" step="0.5" min="0" id="req-ueml" value="0" /></div>
+              <div class="field"><label>CL</label><input type="number" step="0.5" min="0" id="req-cl" value="0" /></div>
+              <div class="field"><label>HP</label><input type="number" step="0.5" min="0" id="req-hp" value="0" /></div>
+              <div class="field"><label>LTC</label><input type="number" step="0.5" min="0" id="req-ltc" value="0" /></div>
+            </div>
+
+            <div class="field">
+              <label>Reason</label>
+              <input type="text" id="req-reason" placeholder="e.g., Personal work, Function, Medical..." required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Leave Request</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function calcApplySpan() {
+      const f = document.getElementById("req-from")?.value;
+      const t = document.getElementById("req-to")?.value;
+      if (!f || !t) return;
+      const diff = Math.round((new Date(t+"T00:00:00") - new Date(f+"T00:00:00")) / 86400000) + 1;
+      const el = document.getElementById("apply-span-txt");
+      if (el) el.textContent = diff >= 1 ? `${diff} calendar day(s)` : "Invalid date range";
+      const sd = document.getElementById("req-single-days");
+      if (sd && diff >= 1) sd.value = diff;
+    }
+
+    function toggleLeaveSplit() {
+      const mode = document.getElementById("req-mode").value;
+      document.getElementById("req-single-box").style.display = mode === "split" ? "none" : "block";
+      document.getElementById("req-split-box").style.display = mode === "split" ? "grid" : "none";
+    }
+
+    async function submitLeaveRequest(e) {
+      e.preventDefault();
+      const empId = document.getElementById("req-emp").value;
+      const fromIso = document.getElementById("req-from").value;
+      const toIso = document.getElementById("req-to").value;
+      const reason = document.getElementById("req-reason").value.trim();
+      const mode = document.getElementById("req-mode").value;
+
+      let counts = { el: 0, ueml: 0, cl: 0, hp: 0, ltc: 0 };
+      if (mode === "split") {
+        counts.el = parseFloat(document.getElementById("req-el").value) || 0;
+        counts.ueml = parseFloat(document.getElementById("req-ueml").value) || 0;
+        counts.cl = parseFloat(document.getElementById("req-cl").value) || 0;
+        counts.hp = parseFloat(document.getElementById("req-hp").value) || 0;
+        counts.ltc = parseFloat(document.getElementById("req-ltc").value) || 0;
+      } else {
+        counts[mode] = parseFloat(document.getElementById("req-single-days").value) || 0;
+      }
+
+      const total = counts.el + counts.ueml + counts.cl + counts.hp + counts.ltc;
+      if (total <= 0) return alert("Please enter at least 0.5 leave day.");
+
+      const todayDmy = isoToDmy(new Date().toISOString().slice(0, 10));
+      const newReq = {
+        id: "req_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        empId,
+        applied: todayDmy,
+        from: isoToDmy(fromIso),
+        to: isoToDmy(toIso),
+        reason,
+        ...counts,
+        status: "pending",
+        remark: "",
+        createdAt: Date.now()
+      };
+
+      await upsertRequest(newReq);
+      alert("Leave request submitted for Supervisor approval!");
+      if (session.role === "inspector") setTab("my-history");
+      else setTab("approvals");
+    }
+
+    // 2. INSPECTOR MY HISTORY
+    function renderMyHistory() {
+      const me = employees.find(e => e.id === session.empId) || employees[0];
+      const mine = requests.filter(r => r.empId === me?.id);
+      document.getElementById("page-title").textContent = "My Leave History";
+      document.getElementById("page-sub").textContent = `${me?.name || ""} • ${mine.length} total record(s)`;
+
+      document.getElementById("main-content").innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Requests &amp; Approved Leaves</h3>
+            <button class="btn btn-primary btn-sm" onclick="setTab('apply')">+ New Request</button>
+          </div>
+          ${mine.length === 0 ? `<p style="color:var(--muted);">No leave requests yet.</p>` : mine.map(r => renderRequestCard(r, false)).join("")}
+        </div>
+      `;
+    }
+
+    // 3. SUPERVISOR APPROVALS QUEUE
+    function renderApprovals() {
+      const pending = requests.filter(r => r.status === "pending");
+      const recent = requests.filter(r => r.status !== "pending").slice(0, 15);
+      document.getElementById("page-title").textContent = "Approvals Queue";
+      document.getElementById("page-sub").textContent = `${pending.length} pending request(s) awaiting review`;
+
+      document.getElementById("main-content").innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Pending Requests (${pending.length})</h3>
+          </div>
+          ${pending.length === 0
+            ? `<p style="color:var(--muted); margin:8px 0;">All caught up! No pending leave requests.</p>`
+            : pending.map(r => renderRequestCard(r, true)).join("")}
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Recently Processed / Historical Leaves</h3>
+          </div>
+          ${recent.map(r => renderRequestCard(r, false)).join("")}
+        </div>
+      `;
+    }
+
+    function renderRequestCard(r, isApprovalView) {
+      const emp = employees.find(e => e.id === r.empId);
+      const types = [
+        r.el ? `EL ${fmt(r.el)}` : "",
+        r.ueml ? `UEML ${fmt(r.ueml)}` : "",
+        r.cl ? `CL ${fmt(r.cl)}` : "",
+        r.hp ? `HP ${fmt(r.hp)}` : "",
+        r.ltc ? `LTC ${fmt(r.ltc)}` : ""
+      ].filter(Boolean).map(t => `<span class="pill pill-type">${t}</span>`).join("");
+
+      const statusCls = r.status === "approved" ? "pill-approved" : r.status === "rejected" ? "pill-rejected" : "pill-pending";
+      const canCancel = r.status === "pending" && !isApprovalView;
+
+      return `
+        <div class="req-card">
+          <div class="req-top">
+            <div>
+              <strong>${esc(emp?.name || r.empId)}</strong>
+              <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">
+                ${esc(r.from)} &rarr; ${esc(r.to)} • <strong>${fmt(reqDays(r))} day(s)</strong>
+              </div>
+            </div>
+            <span class="pill ${statusCls}">${esc(r.status.toUpperCase())}</span>
+          </div>
+          <div style="font-size:0.86rem;">${esc(r.reason)}</div>
+          <div>${types} <span style="font-size:0.75rem; color:var(--muted);">Applied: ${esc(r.applied)}</span></div>
+          ${r.remark ? `<div style="font-size:0.8rem; color:var(--muted);">Remark: ${esc(r.remark)}</div>` : ""}
+          ${isApprovalView ? `
+            <div class="req-actions">
+              <button class="btn btn-sm btn-success" onclick="decideRequest('${esc(r.id)}','approved')">Approve</button>
+              <button class="btn btn-sm btn-danger" onclick="decideRequest('${esc(r.id)}','rejected')">Reject</button>
+            </div>
+          ` : canCancel ? `
+            <div class="req-actions">
+              <button class="btn btn-sm btn-danger" onclick="cancelOwnRequest('${esc(r.id)}')">Withdraw Request</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    async function decideRequest(reqId, status) {
+      const req = requests.find(r => r.id === reqId);
+      if (!req) return;
+      let remark = "";
+      if (status === "rejected") {
+        remark = prompt("Reason for rejection (optional):") || "";
+      }
+      await upsertRequest({ ...req, status, remark });
+    }
+
+    async function cancelOwnRequest(reqId) {
+      if (!confirm("Withdraw this pending leave request?")) return;
+      await removeRequest(reqId);
+    }
+
+    // 4. DASHBOARD (Shared summary + Pie Chart)
+    function renderDashboard() {
+      document.getElementById("page-title").textContent = "Dashboard 2026";
+      document.getElementById("page-sub").textContent = "Official summary of all approved leaves across inspectors";
+
+      const rows = employees.map(emp => ({ emp, sum: getApprovedSummary(emp.id) }));
+      const grand = rows.reduce((a, r) => {
+        a.el += r.sum.el; a.ueml += r.sum.ueml; a.cl += r.sum.cl;
+        a.hp += r.sum.hp; a.ltc += r.sum.ltc; a.total += r.sum.total;
+        return a;
+      }, { el:0, ueml:0, cl:0, hp:0, ltc:0, total:0 });
+
+      // Donut SVG
+      const nonZero = rows.filter(r => r.sum.total > 0);
+      let angle = -Math.PI / 2, cx = 95, cy = 95, rad = 76, inner = 42;
+      const paths = nonZero.map((r, i) => {
+        const frac = r.sum.total / (grand.total || 1);
+        const sweep = frac * Math.PI * 2;
+        const x1 = cx + rad * Math.cos(angle), y1 = cy + rad * Math.sin(angle);
+        const x2 = cx + rad * Math.cos(angle + sweep), y2 = cy + rad * Math.sin(angle + sweep);
+        const ix1 = cx + inner * Math.cos(angle + sweep), iy1 = cy + inner * Math.sin(angle + sweep);
+        const ix2 = cx + inner * Math.cos(angle), iy2 = cy + inner * Math.sin(angle);
+        const large = sweep > Math.PI ? 1 : 0;
+        angle += sweep;
+        const d = nonZero.length === 1
+          ? `M ${cx} ${cy-rad} A ${rad} ${rad} 0 1 1 ${cx-0.01} ${cy-rad} Z`
+          : `M ${x1} ${y1} A ${rad} ${rad} 0 ${large} 1 ${x2} ${y2} L ${ix1} ${iy1} A ${inner} ${inner} 0 ${large} 0 ${ix2} ${iy2} Z`;
+        return `<path d="${d}" fill="${PALETTE[i%PALETTE.length]}" stroke="#fff" stroke-width="2"><title>${esc(r.emp.name)}: ${fmt(r.sum.total)}d</title></path>`;
+      }).join("");
+
+      document.getElementById("main-content").innerHTML = `
+        <div class="kpi-grid">
+          <div class="card kpi-card"><div class="kpi-label">Total Approved</div><div class="kpi-val">${fmt(grand.total)}</div><div class="kpi-sub">${employees.length} inspectors</div></div>
+          <div class="card kpi-card"><div class="kpi-label">EL</div><div class="kpi-val">${fmt(grand.el)}</div></div>
+          <div class="card kpi-card"><div class="kpi-label">UEML</div><div class="kpi-val">${fmt(grand.ueml)}</div></div>
+          <div class="card kpi-card"><div class="kpi-label">CL</div><div class="kpi-val">${fmt(grand.cl)}</div></div>
+          <div class="card kpi-card"><div class="kpi-label">HP / LTC</div><div class="kpi-val">${fmt(grand.hp)} / ${fmt(grand.ltc)}</div></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Inspectors Leave Summary</h3>
+              ${session.role === "admin" ? `<button class="btn btn-sm" onclick="exportExcel()">Export .xlsx</button>` : ""}
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th class="num">EL</th><th class="num">UEML</th><th class="num">CL</th><th class="num">HP</th><th class="num">LTC</th><th class="num">Total</th></tr>
+                </thead>
+                <tbody>
+                  ${rows.map(({ emp, sum }) => `
+                    <tr style="${session.role==='admin'?'cursor:pointer':''}" onclick="${session.role==='admin'?`selectedSheetEmpId='${esc(emp.id)}'; setTab('sheets')`:''}">
+                      <td><strong>${esc(emp.name)}</strong></td>
+                      <td class="num">${fmt(sum.el)}</td>
+                      <td class="num">${fmt(sum.ueml)}</td>
+                      <td class="num">${fmt(sum.cl)}</td>
+                      <td class="num">${fmt(sum.hp)}</td>
+                      <td class="num">${fmt(sum.ltc)}</td>
+                      <td class="num"><strong>${fmt(sum.total)}</strong></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+                <tfoot>
+                  <tr><td>Total</td><td class="num">${fmt(grand.el)}</td><td class="num">${fmt(grand.ueml)}</td><td class="num">${fmt(grand.cl)}</td><td class="num">${fmt(grand.hp)}</td><td class="num">${fmt(grand.ltc)}</td><td class="num">${fmt(grand.total)}</td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">Total Leave Taken</h3></div>
+            <div class="pie-wrap">
+              <svg width="190" height="190" viewBox="0 0 190 190">
+                ${paths}
+                <text x="95" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">${fmt(grand.total)}</text>
+                <text x="95" y="108" text-anchor="middle" font-size="10" fill="#64748b">DAYS</text>
+              </svg>
+              <div class="legend">
+                ${nonZero.map((r,i) => `
+                  <div class="legend-item">
+                    <div class="legend-left"><span class="swatch" style="background:${PALETTE[i%PALETTE.length]}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.emp.sheetName)}</span></div>
+                    <strong>${fmt(r.sum.total)}d</strong>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. INSPECTOR SHEETS (Admin Management)
+    function renderInspectorSheets() {
+      const emp = employees.find(e => e.id === selectedSheetEmpId) || employees[0];
+      const rows = requests.filter(r => r.empId === emp?.id && r.status === "approved");
+      const sum = emp ? getApprovedSummary(emp.id) : { el:0,ueml:0,cl:0,hp:0,ltc:0,total:0 };
+
+      document.getElementById("page-title").textContent = "Inspector Sheets";
+      document.getElementById("page-sub").textContent = `Manage individual records (${emp?.sheetName || ""})`;
+
+      document.getElementById("main-content").innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <select style="width:auto; min-width:200px;" onchange="selectedSheetEmpId=this.value; renderInspectorSheets();">
+                ${employees.map(e => `<option value="${esc(e.id)}" ${e.id===emp?.id?"selected":""}>${esc(e.name)} (${esc(e.sheetName)})</option>`).join("")}
+              </select>
+              <button class="btn btn-sm" onclick="openModal('add-emp-modal')">+ New Inspector</button>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openEntryModal()">+ Add Approved Entry</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Sl.</th><th>Applied</th><th>From</th><th>To</th><th>Reason</th><th class="num">EL</th><th class="num">UEML</th><th class="num">CL</th><th class="num">HP</th><th class="num">LTC</th><th class="num">Total</th><th></th></tr>
+              </thead>
+              <tbody>
+                ${rows.length === 0 ? `<tr><td colspan="12" style="text-align:center; padding:24px; color:var(--muted);">No approved entries.</td></tr>`
+                : rows.map((r, idx) => `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td>${esc(r.applied)}</td>
+                    <td>${esc(r.from)}</td>
+                    <td>${esc(r.to)}</td>
+                    <td>${esc(r.reason)}</td>
+                    <td class="num">${r.el?fmt(r.el):""}</td>
+                    <td class="num">${r.ueml?fmt(r.ueml):""}</td>
+                    <td class="num">${r.cl?fmt(r.cl):""}</td>
+                    <td class="num">${r.hp?fmt(r.hp):""}</td>
+                    <td class="num">${r.ltc?fmt(r.ltc):""}</td>
+                    <td class="num"><strong>${fmt(reqDays(r))}</strong></td>
+                    <td style="text-align:right;">
+                      <button class="btn btn-sm" onclick="openEntryModal('${esc(r.id)}')">Edit</button>
+                      <button class="btn btn-sm btn-danger" onclick="if(confirm('Delete entry?')) removeRequest('${esc(r.id)}')">Del</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+              <tfoot>
+                <tr><td colspan="5">Total</td><td class="num">${fmt(sum.el)}</td><td class="num">${fmt(sum.ueml)}</td><td class="num">${fmt(sum.cl)}</td><td class="num">${fmt(sum.hp)}</td><td class="num">${fmt(sum.ltc)}</td><td class="num">${fmt(sum.total)}</td><td></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // Admin Entry Modal
+    function openEntryModal(reqId = null) {
+      const sel = document.getElementById("em-emp");
+      sel.innerHTML = employees.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (reqId) {
+        const r = requests.find(x => x.id === reqId);
+        document.getElementById("em-id").value = r.id;
+        sel.value = r.empId;
+        document.getElementById("em-status").value = r.status;
+        document.getElementById("em-applied").value = dmyToIso(r.applied);
+        document.getElementById("em-from").value = dmyToIso(r.from);
+        document.getElementById("em-to").value = dmyToIso(r.to);
+        document.getElementById("em-reason").value = r.reason;
+        document.getElementById("em-el").value = r.el || 0;
+        document.getElementById("em-ueml").value = r.ueml || 0;
+        document.getElementById("em-cl").value = r.cl || 0;
+        document.getElementById("em-hp").value = r.hp || 0;
+        document.getElementById("em-ltc").value = r.ltc || 0;
+        document.getElementById("em-remark").value = r.remark || "";
+      } else {
+        document.getElementById("em-id").value = "";
+        sel.value = selectedSheetEmpId;
+        document.getElementById("em-status").value = "approved";
+        document.getElementById("em-applied").value = today;
+        document.getElementById("em-from").value = today;
+        document.getElementById("em-to").value = today;
+        document.getElementById("em-reason").value = "Personal work";
+        ["em-el","em-ueml","em-cl","em-hp","em-ltc"].forEach(id => document.getElementById(id).value = 0);
+        document.getElementById("em-cl").value = 1;
+        document.getElementById("em-remark").value = "";
+      }
+      openModal("entry-modal");
+    }
+
+    async function saveAdminEntry(e) {
+      e.preventDefault();
+      const id = document.getElementById("em-id").value || ("req_" + Date.now());
+      const existing = requests.find(x => x.id === id);
+      const payload = {
+        id,
+        empId: document.getElementById("em-emp").value,
+        status: document.getElementById("em-status").value,
+        applied: isoToDmy(document.getElementById("em-applied").value),
+        from: isoToDmy(document.getElementById("em-from").value),
+        to: isoToDmy(document.getElementById("em-to").value),
+        reason: document.getElementById("em-reason").value.trim(),
+        el: parseFloat(document.getElementById("em-el").value) || 0,
+        ueml: parseFloat(document.getElementById("em-ueml").value) || 0,
+        cl: parseFloat(document.getElementById("em-cl").value) || 0,
+        hp: parseFloat(document.getElementById("em-hp").value) || 0,
+        ltc: parseFloat(document.getElementById("em-ltc").value) || 0,
+        remark: document.getElementById("em-remark").value.trim(),
+        createdAt: existing?.createdAt || Date.now()
+      };
+      await upsertRequest(payload);
+      closeModal("entry-modal");
+    }
+
+    async function saveNewInspector(e) {
+      e.preventDefault();
+      const name = document.getElementById("new-emp-name").value.trim();
+      const sheetName = document.getElementById("new-emp-sheet").value.trim().slice(0, 31);
+      const pin = document.getElementById("new-emp-pin").value.trim() || "1234";
+      const id = sheetName.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString(36).slice(-3);
+      await upsertEmployee({ id, name, sheetName, pin, order: employees.length + 1 });
+      selectedSheetEmpId = id;
+      closeModal("add-emp-modal");
+    }
+
+    // Export Excel Workbook (.xlsx)
+    function exportExcel() {
+      if (typeof XLSX === "undefined") return alert("Excel library not loaded (check internet connection).");
+      const wb = XLSX.utils.book_new();
+      const dash = [["Name", "EL", "UEML", "CL", "HP", "LTC", "Total Days"]];
+      employees.forEach(emp => {
+        const s = getApprovedSummary(emp.id);
+        dash.push([emp.name, s.el, s.ueml, s.cl, s.hp, s.ltc, s.total]);
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(dash), "Dashboard");
+
+      employees.forEach(emp => {
+        const rows = [
+          [],
+          ["Sl.No.", "Date applied", "Date", "", "Reason", "EL", "UEML", "CL", "HP", "LTC", "Total Days"],
+          ["", "", "From", "To", "", "", "", "", "", "", ""]
+        ];
+        const approved = requests.filter(r => r.empId === emp.id && r.status === "approved");
+        approved.forEach((r, i) => {
+          rows.push([i+1, r.applied, r.from, r.to, r.reason, r.el||"", r.ueml||"", r.cl||"", r.hp||"", r.ltc||"", reqDays(r)]);
+        });
+        const s = getApprovedSummary(emp.id);
+        rows.push(["", "", "", "", "Total", s.el, s.ueml, s.cl, s.hp, s.ltc, s.total]);
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), emp.sheetName.slice(0, 31));
+      });
+
+      const logRows = [["Status", "Inspector", "Applied", "From", "To", "Reason", "EL", "UEML", "CL", "HP", "LTC", "Total", "Remark"]];
+      requests.forEach(r => {
+        const emp = employees.find(e => e.id === r.empId);
+        logRows.push([r.status, emp?.name || r.empId, r.applied, r.from, r.to, r.reason, r.el, r.ueml, r.cl, r.hp, r.ltc, reqDays(r), r.remark || ""]);
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(logRows), "Requests_Log");
+
+      XLSX.writeFile(wb, "Inspectors_Leave_2026_Cloud.xlsx");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    initDataLayer();
+  </script>
+</body>
+</html>
